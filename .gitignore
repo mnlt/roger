@@ -1,0 +1,10 @@
+build/
+tests/takes/
+*.xcodeproj
+.DS_Store
+web/*.dmg
+web/.vercel
+tests/frames-ref/
+tests/compare/.framecache/
+tests/compare/__pycache__/
+.release.env

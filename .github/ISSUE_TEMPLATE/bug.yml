@@ -1,0 +1,39 @@
+name: Bug
+description: Something doesn't work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: roger
+    attributes:
+      label: Roger version
+      description: Roger → About
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+    validations:
+      required: true
+  - type: dropdown
+    id: claude
+    attributes:
+      label: Which Claude
+      options:
+        - Roger's free videos
+        - Roger Starter
+        - My own Claude key
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log (optional)
+      description: The end of ~/Library/Application Support/Roger/log.txt, if it says something. Check it has nothing private.

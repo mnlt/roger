@@ -1,0 +1,30 @@
+{
+ "netSaid": true,
+ "take": "",
+ "shortcuts": null,
+ "closed": [],
+ "welcomed": true,
+ "audio": "",
+ "video": "",
+ "look": {
+  "net": "tiktok",
+  "text": "#ffffff",
+  "off": false,
+  "back": "#121214"
+ },
+ "showing": true,
+ "used": [],
+ "lang": "es",
+ "tips": false,
+ "gifts": [
+  "hook"
+ ],
+ "pending": false,
+ "notes": [],
+ "images": [],
+ "version": "0.5",
+ "moreLength": 5.87886106967926,
+ "length": 13.567,
+ "failed": false,
+ "standard": "{}"
+}

@@ -1,0 +1,8 @@
+# name|seconds to look at|the orders, as Claude would give them
+plain|1 6 12|[]
+cinema|1 6|[{"op":"set","at":-1,"piece":"filter","set":{"style":"cinema"}}]
+blackandwhite|3|[{"op":"set","at":-1,"piece":"filter","set":{"style":"black and white","strength":"high"}}]
+fades|0.3 7.35 14.3|[{"op":"set","at":-1,"with":"start","piece":"transition","set":{"style":"black"}},{"op":"set","at":59,"piece":"transition","set":{"style":"crossfade"}},{"op":"set","at":-1,"with":"end","piece":"transition","set":{"style":"black"}}]
+dramatic|11.7 12.3|[{"op":"zoom","at":110},{"op":"set","at":110,"piece":"zoom","set":{"style":"dramatic"}}]
+shake|11.4|[{"op":"zoom","at":108},{"op":"set","at":108,"piece":"zoom","set":{"style":"shake"}}]
+shadows|6 10.5|[{"op":"set","at":26,"piece":"imww4zcrf0","set":{"shadow":true}},{"op":"set","at":104,"piece":"imww4zcrf1","set":{"shadow":true}}]

@@ -1,0 +1,522 @@
+{
+ "about": "What people say, and what Claude must answer with (each op in expect has to be in what it answers, with at least those fields; no: it must say it can't). Run with tests/asks.py. Takes are in tests/takes (on this Mac): their recordings are in Spanish, so a case may quote a word said in them. A few cases are said in other languages on purpose (their \"about\" says so).",
+ "take": "t1795611836824",
+ "cases": [
+  {
+   "say": "make me black and white",
+   "expect": [
+    {
+     "op": "set",
+     "piece": "filter",
+     "set": {
+      "style": "black and white"
+     }
+    }
+   ]
+  },
+  {
+   "say": "add a warm filter",
+   "expect": [
+    {
+     "piece": "filter",
+     "set": {
+      "style": "warm"
+     }
+    }
+   ]
+  },
+  {
+   "say": "make it look cinematic",
+   "expect": [
+    {
+     "piece": "filter",
+     "set": {
+      "style": "cinema"
+     }
+    }
+   ]
+  },
+  {
+   "say": "make the ending sepia",
+   "expect": [
+    {
+     "anyof": [
+      {
+       "piece": "filter",
+       "with": "end",
+       "set": {
+        "style": "sepia"
+       }
+      },
+      {
+       "op": "set",
+       "piece": "filter",
+       "at": "*",
+       "set": {
+        "style": "sepia"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "a dramatic zoom when I say elections",
+   "expect": [
+    {
+     "op": "zoom"
+    },
+    {
+     "piece": "zoom",
+     "set": {
+      "style": "dramatic"
+     }
+    }
+   ]
+  },
+  {
+   "say": "un zoom suave en Pedro",
+   "about": "Another language: Roger understands any language, and answers with the same English names (Spanish)",
+   "expect": [
+    {
+     "op": "zoom"
+    },
+    {
+     "piece": "zoom",
+     "set": {
+      "style": "gentle"
+     }
+    }
+   ]
+  },
+  {
+   "say": "a camera jolt when I say win",
+   "expect": [
+    {
+     "piece": "zoom",
+     "set": {
+      "style": "shake"
+     }
+    }
+   ]
+  },
+  {
+   "say": "a slow zoom during the first sentence",
+   "expect": [
+    {
+     "piece": "zoom",
+     "set": {
+      "style": "push"
+     }
+    }
+   ]
+  },
+  {
+   "say": "zoom in when I say elections",
+   "line": "(?i)closer|zoom"
+  },
+  {
+   "say": "add a transition between the two parts",
+   "expect": [
+    {
+     "piece": "transition"
+    }
+   ]
+  },
+  {
+   "say": "start from black and end fading to black",
+   "expect": [
+    {
+     "piece": "transition",
+     "with": "start"
+    },
+    {
+     "piece": "transition",
+     "with": "end"
+    }
+   ]
+  },
+  {
+   "say": "a white flash when I change topic",
+   "expect": [
+    {
+     "piece": "transition",
+     "set": {
+      "style": "white"
+     }
+    }
+   ]
+  },
+  {
+   "say": "captions in a newspaper font",
+   "expect": [
+    {
+     "piece": "captions",
+     "set": {
+      "font": "classic"
+     }
+    }
+   ]
+  },
+  {
+   "say": "yellow captions with a black outline",
+   "expect": [
+    {
+     "anyof": [
+      {
+       "op": "text",
+       "color": "re:((bright|soft) )?yellow|#[0-9a-f]{6}"
+      },
+      {
+       "op": "set",
+       "piece": "captions",
+       "set": {
+        "color": "re:((bright|soft) )?yellow|#[0-9a-f]{6}"
+       }
+      },
+      {
+       "op": "adjust",
+       "piece": "captions",
+       "set": {
+        "color": "re:((bright|soft) )?yellow|#[0-9a-f]{6}"
+       }
+      }
+     ]
+    },
+    {
+     "piece": "captions",
+     "set": {
+      "outline": "black"
+     }
+    }
+   ]
+  },
+  {
+   "say": "make the captions bigger",
+   "expect": [
+    {
+     "piece": "captions",
+     "set": {
+      "size": "*"
+     }
+    }
+   ]
+  },
+  {
+   "say": "repeat the Pedro Sánchez sentence at the start too",
+   "expect": [
+    {
+     "op": "repeat"
+    }
+   ]
+  },
+  {
+   "say": "copy the greeting and paste it at the end",
+   "expect": [
+    {
+     "op": "repeat",
+     "where": "end"
+    }
+   ]
+  },
+  {
+   "say": "move the sentence about the elections to the start",
+   "expect": [
+    {
+     "op": "move"
+    }
+   ]
+  },
+  {
+   "say": "remove the first sentence",
+   "line": "(?i)cut|removed|first"
+  },
+  {
+   "say": "add a title saying Breaking news at the top for the whole video",
+   "expect": [
+    {
+     "op": "set",
+     "set": {
+      "text": "*"
+     }
+    }
+   ]
+  },
+  {
+   "say": "a black screen at the end with the text Follow me",
+   "expect": [
+    {
+     "piece": "background"
+    },
+    {
+     "piece": "camera",
+     "set": {
+      "seen": false
+     }
+    },
+    {
+     "set": {
+      "text": "*"
+     }
+    }
+   ]
+  },
+  {
+   "say": "make it square",
+   "line": "(?i)square"
+  },
+  {
+   "say": "add calm background music",
+   "no": true
+  },
+  {
+   "say": "remove the background noise",
+   "no": true
+  },
+  {
+   "say": "make this part go faster",
+   "no": true
+  },
+  {
+   "say": "a crown emoji every time I say Pedro Sánchez",
+   "expect": [
+    {
+     "op": "search",
+     "type": "emoji"
+    },
+    {
+     "op": "set"
+    }
+   ],
+   "most": [
+    {
+     "op": "search",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "say": "put a rocket emoji every time I say seguimos",
+   "expect": [
+    {
+     "op": "search"
+    },
+    {
+     "op": "set"
+    }
+   ],
+   "most": [
+    {
+     "op": "search",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "say": "make the captions burgundy",
+   "expect": [
+    {
+     "anyof": [
+      {
+       "op": "text",
+       "color": "re:#[0-9a-f]{6}"
+      },
+      {
+       "op": "set",
+       "piece": "captions",
+       "set": {
+        "color": "re:#[0-9a-f]{6}"
+       }
+      },
+      {
+       "op": "adjust",
+       "piece": "captions",
+       "set": {
+        "color": "re:#[0-9a-f]{6}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "make the captions a soft blue",
+   "expect": [
+    {
+     "anyof": [
+      {
+       "op": "text",
+       "color": "re:soft blue|#[0-9a-f]{6}"
+      },
+      {
+       "op": "set",
+       "piece": "captions",
+       "set": {
+        "color": "re:soft blue|#[0-9a-f]{6}"
+       }
+      },
+      {
+       "op": "adjust",
+       "piece": "captions",
+       "set": {
+        "color": "re:soft blue|#[0-9a-f]{6}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "In the list of broccoli, pizza and pineapple pizza, I want each item's background in an intense blue and the letters pink.",
+   "take": "t1795910262706",
+   "expect": [
+    {
+     "op": "set",
+     "piece": "list:0",
+     "set": {
+      "color": "*",
+      "background": "*"
+     }
+    }
+   ]
+  },
+  {
+   "say": "make the list's background white",
+   "take": "t1795910262706",
+   "expect": [
+    {
+     "op": "set",
+     "piece": "list:0",
+     "set": {
+      "background": "*",
+      "color": "*"
+     }
+    }
+   ]
+  },
+  {
+   "say": "new shortcut: every time I say broccoli, put a broccoli on screen",
+   "take": "t1795910262706",
+   "expect": [
+    {
+     "op": "shortcuts",
+     "change": {
+      "add": "*"
+     }
+    }
+   ]
+  },
+  {
+   "say": "when I say broccoli, zoom in on my face",
+   "take": "t1795910262706",
+   "expect": [
+    {
+     "op": "zoom"
+    }
+   ],
+   "most": [
+    {
+     "op": "shortcuts",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "say": "new shortcut: when I say broccoli, zoom in on my face",
+   "take": "t1795910262706",
+   "expect": [
+    {
+     "op": "shortcuts",
+     "change": {
+      "add": "*"
+     }
+    },
+    {
+     "op": "zoom"
+    }
+   ]
+  },
+  {
+   "say": "new shortcut: whenever I say pizza, a pizza emoji",
+   "take": "t1795910262706",
+   "expect": [
+    {
+     "op": "shortcuts",
+     "change": {
+      "add": "*"
+     }
+    }
+   ]
+  },
+  {
+   "say": "whenever I say tomato, put a tomato emoji",
+   "take": "t1795910262706",
+   "no": true,
+   "line": "(?i)never say"
+  },
+  {
+   "say": "at the end, a black screen with a fade and the text «Follow me for more» big in the center",
+   "take": "t1795910262706",
+   "line": "(?i)new shortcut",
+   "home": {
+    "tips": true
+   }
+  },
+  {
+   "say": "put a pizza emoji when I say pizza",
+   "take": "t1795910262706",
+   "line": "^(?!.*shortcut).*$",
+   "home": {
+    "tips": true
+   }
+  },
+  {
+   "say": "whenever I say tomato, put a tomato emoji",
+   "take": "",
+   "line": "(?i)next video.*new shortcut"
+  },
+  {
+   "say": "in all my videos, cut the filler words",
+   "take": "",
+   "line": "(?i)^(?!.*new shortcut)"
+  },
+  {
+   "say": "annule ça",
+   "about": "Another language: Roger understands any language, and answers with the same English names (French)",
+   "take": "t1795910262706",
+   "expect": [
+    {
+     "op": "app",
+     "what": "undo"
+    }
+   ]
+  },
+  {
+   "say": "zeig mir meine Videos",
+   "about": "Another language: Roger understands any language, and answers with the same English names (German)",
+   "take": "",
+   "line": "(?i)^(?!.*(didn.t|can.t|not))"
+  },
+  {
+   "say": "hey Roger, ¿qué puedo pedirte?",
+   "about": "Another language: Roger understands any language, and answers with the same English names (Spanish)",
+   "take": "t1795910262706",
+   "expect": [
+    {
+     "op": "app",
+     "what": "help"
+    }
+   ]
+  },
+  {
+   "say": "what can I ask?",
+   "take": "t1795910262706",
+   "expect": [
+    {
+     "op": "app",
+     "what": "help"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{ "headers": [{ "source": "/(.*).dmg", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }, { "key": "Content-Type", "value": "application/x-apple-diskimage" }] }, { "source": "/appcast.xml", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] }] }

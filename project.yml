@@ -1,0 +1,52 @@
+name: Roger
+options: { bundleIdPrefix: app.roger, deploymentTarget: { macOS: "26.0", iOS: "26.0" }, createIntermediateGroups: true }
+packages:
+  Sparkle: { url: https://github.com/sparkle-project/Sparkle, exactVersion: "2.8.1" }
+settings:
+  base: { ROGER_CHANNEL: dev, SWIFT_VERSION: "5.0", MARKETING_VERSION: "0.1", CURRENT_PROJECT_VERSION: "14", DEVELOPMENT_TEAM: 58AS9YV8CZ, CODE_SIGN_STYLE: Manual, CODE_SIGN_IDENTITY: "Apple Development", ENABLE_HARDENED_RUNTIME: YES }
+targets:
+  Roger:
+    type: application
+    platform: macOS
+    sources: [App, Shared, { path: Resources, excludes: [Roger.entitlements] }]
+    dependencies:
+      - { target: studio, copy: { destination: executables }, codeSign: true }
+      - package: Sparkle
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: app.roger.mac, PRODUCT_NAME: Roger, CODE_SIGN_ENTITLEMENTS: Resources/Roger.entitlements, ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon, ROGER_DISPLAY: Roger, ROGER_SCHEME: roger }
+      # The one being made is another app: Roger Dev, with its own videos, settings and way back from paying (the public one stays as anyone gets it)
+      configs: { Debug: { PRODUCT_BUNDLE_IDENTIFIER: app.roger.mac.dev, ROGER_DISPLAY: Roger Dev, ROGER_SCHEME: roger-dev } }
+    info:
+      path: build/Info.plist
+      properties:
+        CFBundleDisplayName: $(ROGER_DISPLAY)
+        CFBundleName: $(ROGER_DISPLAY)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.video
+        NSCameraUsageDescription: Roger records you talking to the camera.
+        NSMicrophoneUsageDescription: Roger records your voice, and listens to what you ask while you hold Space.
+        NSSpeechRecognitionUsageDescription: Roger turns what you say into words, on this Mac, to edit your video.
+        NSCameraUseContinuityCameraDeviceType: true
+        RogerChannel: $(ROGER_CHANNEL)
+        SUFeedURL: https://roger-mac.vercel.app/appcast.xml
+        SUPublicEDKey: "W+R2j6tbK8GpxzoFE8E/U6eZtlPaF7HCQgqhOTpbqlE="
+        SUEnableAutomaticChecks: true
+        SUAutomaticallyUpdate: true
+        CFBundleURLTypes: [{ CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER), CFBundleURLSchemes: [$(ROGER_SCHEME)] }]
+        SUScheduledCheckInterval: 3600
+        NSPrincipalClass: NSApplication
+  studio:
+    type: tool
+    platform: macOS
+    sources: [Engine, Shared]
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: app.roger.mac.studio, PRODUCT_NAME: studio, SKIP_INSTALL: YES, OTHER_SWIFT_FLAGS: "-parse-as-library" }
+  # The engine, for an iPhone: the same folders, built in. Not shipped: an iPhone app will take these same sources.
+  # Building it needs Xcode's iOS platform (Settings > Components); tests/all.sh checks it against the iOS SDK instead
+  RogerEngine:
+    type: library.static
+    platform: iOS
+    sources: [{ path: Engine, excludes: [studio.swift] }, Shared]
+    settings:
+      base: { PRODUCT_NAME: RogerEngine, SKIP_INSTALL: YES, CODE_SIGNING_ALLOWED: NO, ENABLE_HARDENED_RUNTIME: NO }
