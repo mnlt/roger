@@ -52,6 +52,10 @@ import SwiftUI
         defer { Measure.way = brain == .code ? "code" : brain == .key ? "key" : brain == .roger ? (paid ? "starter" : "free") : "none" }
         if brain == .roger, let s = try? await Account.status() { mine = s; monthLeft = s["free_left_this_month"]?.int }
         else if let (s, j) = try? await Account.call("functions/v1/account/month"), s == 200 { monthLeft = J(j)["free_left_this_month"]?.int }
+        #if DEBUG
+        // To see it as someone would: ROGER_FREE_STATE=none (no tries left when they came) or over (theirs used)
+        if let f = ProcessInfo.processInfo.environment["ROGER_FREE_STATE"], brain == .roger, var m = mine { m["free_state"] = .str(f); m["free_credits_left"] = .num(0); mine = m; monthLeft = 0 }
+        #endif
     }
     func saveKey(_ then: @escaping () -> Void) {
         let k = key.trimmed

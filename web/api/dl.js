@@ -3,7 +3,9 @@
 export const config = { runtime: 'edge' };
 
 export default async function handler(req) {
-  const url = new URL(req.url), q = url.searchParams;
+  // Its campaign tags: its own, else the page it was clicked from (the site, when its counter was blocked)
+  const url = new URL(req.url); let q = url.searchParams;
+  if (!q.get('utm_source') && !q.get('ref')) { try { const r = new URL(req.headers.get('referer') || ''); if (r.searchParams.get('utm_source')) q = r.searchParams; } catch (e) {} }
   const letters = 'abcdefghijklmnopqrstuvwxyz0123456789', bytes = crypto.getRandomValues(new Uint8Array(10));
   let id = ''; for (const b of bytes) id += letters[b % 36];
   const body = JSON.stringify({

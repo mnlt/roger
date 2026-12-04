@@ -25,7 +25,16 @@
     try { if (navigator.sendBeacon && navigator.sendBeacon('/e', new Blob([body], { type: 'text/plain' }))) return; } catch (e) {}
     try { fetch('/e', { method: 'POST', body: body, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(function () {}); } catch (e) {}
   }
-  send({ event_id: page, name: 'page_view' });
+  // Counted once, when it's really seen: an app that loads it ahead in the background (Reddit on Android) runs this
+  // page twice, the hidden copy first
+  var counted = false;
+  function seen() {
+    if (counted || document.prerendering || document.visibilityState !== 'visible') return;
+    counted = true; send({ event_id: page, name: 'page_view' });
+  }
+  seen();
+  document.addEventListener('visibilitychange', seen);
+  document.addEventListener('prerenderingchange', seen);
   document.addEventListener('click', function (e) {
     var link = e.target.closest && e.target.closest('a[href="/download"]');
     if (!link) return;
