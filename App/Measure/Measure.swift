@@ -183,6 +183,24 @@ enum Measure {
 
     // MARK: coming and going
 
+    /// The website names each download Roger-<id>.dmg (web/visit.js), a random id that says nothing of who: at the first
+    /// launch the disk image it came in is usually still open, and its file's name says which visit it was. Opened from
+    /// elsewhere (copied, the disk image closed already): nil, and where it came from stays unknown
+    static func downloadId() -> String? {
+        let p = Process(), out = Pipe()
+        p.executableURL = URL(fileURLWithPath: "/usr/bin/hdiutil"); p.arguments = ["info", "-plist"]; p.standardOutput = out; p.standardError = Pipe()
+        guard (try? p.run()) != nil else { return nil }
+        let data = out.fileHandleForReading.readDataToEndOfFile(); p.waitUntilExit()
+        guard let o = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any], let images = o["images"] as? [[String: Any]] else { return nil }
+        // "Roger-k7f3q9a2bc.dmg", or "Roger-k7f3q9a2bc (1).dmg" when the browser had one already
+        let re = try! NSRegularExpression(pattern: "(?:^|/)Roger-([a-z0-9]{6,16})(?: \\(\\d+\\))?\\.dmg$")
+        for i in images {
+            guard let path = i["image-path"] as? String, let m = re.firstMatch(in: path, range: NSRange(path.startIndex..., in: path)), let g = Range(m.range(at: 1), in: path) else { continue }
+            return String(path[g])
+        }
+        return nil
+    }
+
     private static var running: URL { dir.appendingPathComponent("running.txt") }
     /// What was going on, in case it never gets to say goodbye
     static func phase(_ t: String) { try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true); try? Data("\(version)\n\(t)".utf8).write(to: running) }
@@ -190,7 +208,10 @@ enum Measure {
         guard !started else { return }
         started = true
         if let d = try? Data(contentsOf: queueFile), let q = try? JSONSerialization.jsonObject(with: d) as? [[String: Any]] { locked { queue = q + queue } }
-        if new { track("app_installed") } else if let was, was != version { track("app_updated", ["from": was]) }
+        // A new install says which download brought it (rogerflow.com names each one Roger-<id>.dmg): asked off the main
+        // thread, the disk images' list takes a moment
+        if new { DispatchQueue.global().async { let id = downloadId(); DispatchQueue.main.async { track("app_installed", id.map { ["download_id": $0] } ?? [:]) } } }
+        else if let was, was != version { track("app_updated", ["from": was]) }
         // It closed without closing: a crash, a forced quit, the Mac going off
         if let t = try? String(contentsOf: running, encoding: .utf8).components(separatedBy: "\n"), t.count > 1 { problem("app", "other", recovered: false, kind: t[1].hasPrefix("hang ") ? "hang" : "unclean_exit", code: t[1].sub("^hang ", "")) }
         phase("open")

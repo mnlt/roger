@@ -29,7 +29,7 @@
   "engine": {"type": "string", "enum": "engine", "required": true}
  },
  "events": {
-  "app_installed": {},
+  "app_installed": {"download_id": {"type": "string", "pattern": "^[a-z0-9]{6,16}$"}},
   "app_updated": {"from": {"type": "string", "pattern": "^[0-9.]{1,20}$", "required": true}},
   "day": {"claude": {"type": "string", "enum": ["missing", "signed_out", "on", "unknown"], "required": true}, "plan": {"type": "string", "enum": ["pro", "max", "team", "enterprise", "free", "other", "none"], "required": true}, "lang": {"type": "string", "enum": ["auto", "es", "en"], "required": true}, "takes": {"type": "int", "min": 0, "max": 100000, "required": true}, "images": {"type": "int", "min": 0, "max": 100000, "required": true}, "shortcuts": {"type": "int", "min": 0, "max": 10000, "required": true}, "tips": {"type": "bool", "required": true}, "memory_gb": {"type": "int", "min": 0, "max": 4096, "required": true}, "chip": {"type": "string", "pattern": "^[A-Za-z0-9 ]{1,40}$", "required": true}},
   "setup_step": {"step": {"type": "string", "enum": ["welcome", "start", "camera", "mic", "ears", "claude", "camera_open"], "required": true}, "ok": {"type": "bool", "required": true}, "why": {"type": "string", "enum": "why", "required": true}, "seconds": {"type": "int", "min": 0, "max": 86400, "required": true}},

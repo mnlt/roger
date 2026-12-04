@@ -3,7 +3,7 @@ options: { bundleIdPrefix: app.roger, deploymentTarget: { macOS: "26.0", iOS: "2
 packages:
   Sparkle: { url: https://github.com/sparkle-project/Sparkle, exactVersion: "2.8.1" }
 settings:
-  base: { ROGER_CHANNEL: dev, SWIFT_VERSION: "5.0", MARKETING_VERSION: "0.1", CURRENT_PROJECT_VERSION: "14", DEVELOPMENT_TEAM: 58AS9YV8CZ, CODE_SIGN_STYLE: Manual, CODE_SIGN_IDENTITY: "Apple Development", ENABLE_HARDENED_RUNTIME: YES }
+  base: { ROGER_CHANNEL: dev, SWIFT_VERSION: "5.0", MARKETING_VERSION: "0.1", CURRENT_PROJECT_VERSION: "15", DEVELOPMENT_TEAM: 58AS9YV8CZ, CODE_SIGN_STYLE: Manual, CODE_SIGN_IDENTITY: "Apple Development", ENABLE_HARDENED_RUNTIME: YES }
 targets:
   Roger:
     type: application
