@@ -4,7 +4,7 @@
 
 <p align="center"><sub>FOR PEOPLE WITH SOMETHING TO SAY AND NO TIME</sub><br><b>Don't edit. Just ask.</b><br>Talk to the camera, tell Roger what you want, and your video is ready to post.</p>
 
-<p align="center"><a href="https://rogerflow.com/Roger.dmg"><b>Download for Mac</b></a> · <a href="https://rogerflow.com">Website</a> · <a href="CHANGELOG.md">What's new</a><br><sub>50 free credits · no account · no card · iOS soon</sub></p>
+<p align="center"><a href="https://rogerflow.com/Roger.dmg"><b>Download for Mac</b></a> · <a href="https://rogerflow.com">Website</a> · <a href="CHANGELOG.md">What's new</a> · <a href="https://github.com/mnlt/roger/discussions">Ideas and bugs</a><br><sub>50 free credits · no account · no card · iOS soon</sub></p>
 
 <p align="center"><img src="web/img/app.jpg" width="280" alt="You hold Space and say: “put a title that says my first day in Tokyo”">&nbsp;&nbsp;<img src="web/img/app-title.jpg" width="280" alt="Roger puts the title: “My first day in Tokyo”"><br><sub>You ask · Roger does it</sub></p>
 

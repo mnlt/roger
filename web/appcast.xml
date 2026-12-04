@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle"><channel><title>Roger</title><item>
-  <title>0.1</title><pubDate>Fri, 04 Dec 2026 12:31:34 +0100</pubDate><sparkle:version>14</sparkle:version><sparkle:shortVersionString>0.1</sparkle:shortVersionString><sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+  <title>0.1</title><pubDate>Fri, 04 Dec 2026 12:39:44 +0100</pubDate><sparkle:version>14</sparkle:version><sparkle:shortVersionString>0.1</sparkle:shortVersionString><sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
   <enclosure url="https://roger-mac.vercel.app/Roger-0.1.dmg" type="application/octet-stream" sparkle:edSignature="R7lzl7j/zVaW+8df5FvxdIj8WTuqLAQCJwHL4A4NNYankknCxnGhnh6S8ddNUkIMgC0s8+tbzQq4EhKWqJNMBA==" length="4588277"/>
 </item></channel></rss>
